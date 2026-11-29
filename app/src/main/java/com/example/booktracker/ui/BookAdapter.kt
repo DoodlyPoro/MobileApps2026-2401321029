@@ -12,6 +12,7 @@ import com.example.booktracker.data.entity.BookWithCategory
 class BookAdapter(
     private var bookItems: List<BookWithCategory>,
     private val onBookClick: (BookWithCategory) -> Unit,
+    private val onEditClick: (BookWithCategory) -> Unit,
     private val onDeleteClick: (BookWithCategory) -> Unit,
     private val onShareClick: (BookWithCategory) -> Unit
 ) : RecyclerView.Adapter<BookAdapter.BookViewHolder>() {
@@ -21,6 +22,7 @@ class BookAdapter(
         val authorTextView: TextView = itemView.findViewById(R.id.textAuthor)
         val statusTextView: TextView = itemView.findViewById(R.id.textStatus)
         val ratingTextView: TextView = itemView.findViewById(R.id.textRating)
+        val editButton: ImageButton = itemView.findViewById(R.id.btnEditBook)
         val shareButton: ImageButton = itemView.findViewById(R.id.btnShareBook)
         val deleteButton: ImageButton = itemView.findViewById(R.id.btnDeleteBook)
     }
@@ -41,6 +43,10 @@ class BookAdapter(
 
         holder.itemView.setOnClickListener {
             onBookClick(item)
+        }
+
+        holder.editButton.setOnClickListener {
+            onEditClick(item)
         }
 
         holder.shareButton.setOnClickListener {

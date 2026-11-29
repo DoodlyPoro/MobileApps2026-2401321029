@@ -22,6 +22,7 @@ import com.example.booktracker.viewmodel.BookViewModel
 import com.google.android.material.textfield.TextInputEditText
 import androidx.appcompat.app.AlertDialog
 import android.widget.Toast
+import com.example.booktracker.BookDetailActivity
 
 class BookListFragment : Fragment() {
     private lateinit var viewModel: BookViewModel
@@ -50,6 +51,17 @@ class BookListFragment : Fragment() {
         bookAdapter = BookAdapter(
             bookItems = emptyList(),
             onBookClick = { bookWithCategory ->
+                val intent = Intent(requireContext(), BookDetailActivity::class.java).apply {
+                    putExtra(BookDetailActivity.EXTRA_TITLE, bookWithCategory.book.title)
+                    putExtra(BookDetailActivity.EXTRA_AUTHOR, bookWithCategory.book.author)
+                    putExtra(BookDetailActivity.EXTRA_CATEGORY, bookWithCategory.category?.name ?: "Uncategorized")
+                    putExtra(BookDetailActivity.EXTRA_STATUS, bookWithCategory.book.status)
+                    putExtra(BookDetailActivity.EXTRA_RATING, bookWithCategory.book.rating)
+                    putExtra(BookDetailActivity.EXTRA_NOTES, bookWithCategory.book.notes)
+                }
+                startActivity(intent)
+            },
+            onEditClick = { bookWithCategory ->
                 viewModel.selectBook(bookWithCategory.book)
             },
             onDeleteClick = { bookWithCategory ->
